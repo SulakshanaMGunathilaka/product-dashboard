@@ -30,7 +30,9 @@ const ProductDetail = () => {
         const data = await fetchProductById(id);
         setProduct(data);
       } catch (err: unknown) {
-        setError(err instanceof Error ? err.message : "Failed to fetch product.");
+        setError(
+          err instanceof Error ? err.message : "Failed to fetch product.",
+        );
       } finally {
         setLoading(false);
       }
@@ -56,20 +58,19 @@ const ProductDetail = () => {
 
   return (
     <main className="detail">
-      {/* ── Nav bar ── */}
       <nav className="detail-nav">
         <button onClick={() => navigate("/")}>Back</button>
       </nav>
 
-      {/* ── Two-panel grid ── */}
       <div className="content">
-        {/* Left: sticky image */}
         <div className="image-panel">
           <img src={product.image} alt={product.title} />
         </div>
 
-        {/* Right: scrollable info */}
-        <section className="detail-info" aria-label="Product details and purchase options">
+        <section
+          className="detail-info"
+          aria-label="Product details and purchase options"
+        >
           <span className="detail-category">{product.category}</span>
 
           <h2>{product.title}</h2>
@@ -86,14 +87,14 @@ const ProductDetail = () => {
           </div>
 
           <p className="detail-price">
-            <sup>$</sup>{product.price.toFixed(2)}
+            <sup>$</sup>
+            {product.price.toFixed(2)}
           </p>
 
           <div className="detail-divider" />
 
           <p className="detail-description">{product.description}</p>
 
-          {/* ── Quantity + Add to Cart ── */}
           <div className="purchase-block">
             <div className="qty-row">
               <span className="qty-label">Quantity</span>
@@ -132,7 +133,6 @@ const ProductDetail = () => {
             </button>
           </div>
 
-          {/* Meta table */}
           <div className="detail-meta-table">
             <div className="row">
               <span className="label">Category</span>

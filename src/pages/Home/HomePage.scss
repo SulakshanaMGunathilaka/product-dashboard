@@ -5,7 +5,6 @@
   min-height: 100vh;
 }
 
-// ── Hero: full bleed, no constraint ───────────────────────
 .home-hero {
   width: 100%;
   padding: 4rem clamp(1.5rem, 5vw, 4rem) 3rem;
@@ -20,7 +19,7 @@
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.22em;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255, 255, 255, 0.4);
     text-transform: uppercase;
   }
 
@@ -34,12 +33,11 @@
 
   &__sub {
     font-size: 0.9rem;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255, 255, 255, 0.45);
     letter-spacing: 0.04em;
   }
 }
 
-// ── Sections: NO horizontal padding — app-main handles it ─
 .home-section {
   width: 100%;
 
@@ -79,7 +77,6 @@
   }
 }
 
-// ── Divider: NO horizontal padding ────────────────────────
 .home-divider {
   display: flex;
   align-items: center;
@@ -102,13 +99,12 @@
   }
 }
 
-// ── Clear filter ──────────────────────────────────────────
 .home-clear-filter {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   padding: 0.3rem 0.75rem;
-  border: 1px solid rgba(0,0,0,0.15);
+  border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 999px;
   background: transparent;
   font-size: 0.7rem;
@@ -125,14 +121,12 @@
   }
 }
 
-// ── Controls row ──────────────────────────────────────────
 .home-section__controls {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-// ── Search bar (box style) ────────────────────────────────
 .nav-searchbar {
   display: flex;
   align-items: center;
@@ -141,7 +135,9 @@
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 8px;
   padding: 0.4rem 0.75rem;
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease;
 
   &:focus-within {
     border-color: rgba(0, 0, 0, 0.3);
@@ -172,16 +168,23 @@
   }
 }
 
-// ── Dark mode ─────────────────────────────────────────────
 [data-theme="dark"] {
-  .home-section__title  { color: #f0f0f0; }
-  .home-section__sub    { color: rgba(255,255,255,0.35); }
-  .home-divider__line   { background: rgba(255,255,255,0.08); }
-  .home-divider__text   { color: rgba(255,255,255,0.25); }
+  .home-section__title {
+    color: #f0f0f0;
+  }
+  .home-section__sub {
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .home-divider__line {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .home-divider__text {
+    color: rgba(255, 255, 255, 0.25);
+  }
 
   .home-clear-filter {
-    color: rgba(255,255,255,0.55);
-    border-color: rgba(255,255,255,0.15);
+    color: rgba(255, 255, 255, 0.55);
+    border-color: rgba(255, 255, 255, 0.15);
     &:hover {
       background: #ffffff;
       color: #111111;
@@ -248,7 +251,6 @@
   }
 }
 
-// ── Responsive ────────────────────────────────────────────
 @media (max-width: 640px) {
   .home-hero {
     padding: 2.5rem 1rem 2rem;

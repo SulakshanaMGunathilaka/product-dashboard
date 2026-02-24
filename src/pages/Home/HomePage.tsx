@@ -4,54 +4,74 @@ import ProductList from "../ProductList/ProductList";
 import "./HomePage.scss";
 import CategorySection from "../../components/category/CategorySection";
 
-// ── Search Icon ───────────────────────────────────────────
 const SearchIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-    fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="11" cy="11" r="8" />
+    <line x1="21" y1="21" x2="16.65" y2="16.65" />
   </svg>
 );
 
 const ChevronDown = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24"
-    fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="6 9 12 15 18 9"/>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="11"
+    height="11"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <polyline points="6 9 12 15 18 9" />
   </svg>
 );
 
 const SORT_OPTIONS = [
-  { value: "",     label: "Featured" },
-  { value: "low",  label: "Price, low to high" },
+  { value: "", label: "Featured" },
+  { value: "low", label: "Price, low to high" },
   { value: "high", label: "Price, high to low" },
 ];
 
 const HomePage = () => {
-  //  ✅ Added search & setSearch here
-  const { category, setCategory, sort, setSort, search, setSearch } = useFilters();
+  const { category, setCategory, sort, setSort, search, setSearch } =
+    useFilters();
   const productListRef = useRef<HTMLDivElement>(null);
   const [sortOpen, setSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
 
   const handleCategorySelect = (cat: string) => {
     setCategory(cat);
-    productListRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    productListRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
-  const currentSortLabel = SORT_OPTIONS.find(o => o.value === sort)?.label ?? "Featured";
+  const currentSortLabel =
+    SORT_OPTIONS.find((o) => o.value === sort)?.label ?? "Featured";
 
   return (
     <div className="home">
-
-      {/* ── Hero ── */}
       <div className="home-hero">
         <p className="home-hero__eyebrow">NEW ARRIVALS 2025</p>
         <h1 className="home-hero__title">Discover Your Style</h1>
-        <p className="home-hero__sub">Curated collections across every category</p>
+        <p className="home-hero__sub">
+          Curated collections across every category
+        </p>
       </div>
 
       <div className="app-main">
-
-        {/* ── Categories ── */}
         <section className="home-section">
           <div className="home-section__header">
             <h2 className="home-section__title">Shop By Category</h2>
@@ -60,18 +80,17 @@ const HomePage = () => {
           <CategorySection onCategorySelect={handleCategorySelect} />
         </section>
 
-        {/* ── Divider ── */}
         <div className="home-divider">
           <span className="home-divider__line" />
-        
+
           <span className="home-divider__line" />
         </div>
 
-        {/* ── Product list ── */}
-        <section className="home-section home-section--products" ref={productListRef}>
+        <section
+          className="home-section home-section--products"
+          ref={productListRef}
+        >
           <div className="home-section__header">
-
-            {/* Left: Title + Clear */}
             <div className="home-section__left">
               <h2 className="home-section__title">
                 {category
@@ -79,61 +98,67 @@ const HomePage = () => {
                   : "All Products"}
               </h2>
               {category && (
-                <button className="home-clear-filter" onClick={() => setCategory("")}>
+                <button
+                  className="home-clear-filter"
+                  onClick={() => setCategory("")}
+                >
                   ✕ Clear
                 </button>
               )}
             </div>
 
-            {/* Right: Search + Sort ✅ */}
             <div className="home-section__controls">
-
-              {/* Search bar */}
               <div className="nav-searchbar">
-                <span className="searchbar-icon"><SearchIcon /></span>
+                <span className="searchbar-icon">
+                  <SearchIcon />
+                </span>
                 <input
                   type="search"
                   className="searchbar-input"
                   placeholder="Search products…"
                   value={search}
-                  onChange={e => setSearch(e.target.value)}
+                  onChange={(e) => setSearch(e.target.value)}
                 />
               </div>
 
-              {/* Sort dropdown */}
               <div className="nav-dropdown nav-sort-dropdown" ref={sortRef}>
                 <button
                   className={`sort-trigger${sortOpen ? " is-open" : ""}`}
-                  onClick={() => setSortOpen(v => !v)}
+                  onClick={() => setSortOpen((v) => !v)}
                   aria-haspopup="listbox"
                   aria-expanded={sortOpen}
                 >
                   <span className="sort-current">{currentSortLabel}</span>
-                  <span className={`trigger-chevron${sortOpen ? " rotated" : ""}`}>
+                  <span
+                    className={`trigger-chevron${sortOpen ? " rotated" : ""}`}
+                  >
                     <ChevronDown />
                   </span>
                 </button>
 
                 {sortOpen && (
                   <ul className="drop-menu sort-menu" role="listbox">
-                    {SORT_OPTIONS.map(opt => (
+                    {SORT_OPTIONS.map((opt) => (
                       <li key={opt.value}>
                         <button
                           className={`drop-item${sort === opt.value ? " is-active" : ""}`}
-                          onClick={() => { setSort(opt.value as SortValue); setSortOpen(false); }}
-                        >{opt.label}</button>
+                          onClick={() => {
+                            setSort(opt.value as SortValue);
+                            setSortOpen(false);
+                          }}
+                        >
+                          {opt.label}
+                        </button>
                       </li>
                     ))}
                   </ul>
                 )}
               </div>
-
             </div>
           </div>
 
           <ProductList />
         </section>
-
       </div>
     </div>
   );

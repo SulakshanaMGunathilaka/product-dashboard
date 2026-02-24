@@ -7,7 +7,7 @@
   gap: 0.25rem;
   padding: 2.5rem 0 0.5rem;
 
-  // ── Base shared styles ─────────────────────────────────
+ 
   &__page,
   &__arrow {
     display: inline-flex;
@@ -45,7 +45,7 @@
     }
   }
 
-  // ── Active page ────────────────────────────────────────
+  
   &__page.is-active {
     background: #1a1714;
     border-color: #1a1714;
@@ -55,7 +55,7 @@
     pointer-events: none;
   }
 
-  // ── Ellipsis ──────────────────────────────────────────
+ 
   &__ellipsis {
     display: inline-flex;
     align-items: center;
@@ -81,7 +81,7 @@
   }
 }
 
-// ── Dark mode ─────────────────────────────────────────────
+
 [data-theme="dark"],
 .dark {
   .pagination {

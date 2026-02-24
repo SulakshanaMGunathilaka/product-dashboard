@@ -36,10 +36,10 @@ const CategorySection = ({ onCategorySelect }: Props) => {
   const handleClick = (cat: string) => {
     setCategory(cat);
     if (onCategorySelect) {
-      // Called from HomePage — scroll to products instead of navigate
+      
       onCategorySelect(cat);
     } else {
-      // Called standalone — navigate to home with filter applied
+      
       window.scrollTo({ top: 0, behavior: "smooth" });
       navigate("/");
     }

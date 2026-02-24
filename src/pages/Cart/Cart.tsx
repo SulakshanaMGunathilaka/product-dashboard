@@ -28,7 +28,7 @@ const Cart = () => {
     <main className="cart">
       <div className="cart-inner">
 
-        {/* ── Back button — matches ProductDetail nav ── */}
+
         <nav className="cart-nav">
           <button type="button" onClick={() => navigate(-1)}>
             Back

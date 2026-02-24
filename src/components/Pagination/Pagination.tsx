@@ -27,7 +27,7 @@ const Pagination = ({ total, perPage, current, onChange }: Props) => {
   const pages = Math.ceil(total / perPage);
   if (pages <= 1) return null;
 
-  // Build visible page numbers with ellipsis
+
   const getPages = (): (number | "…")[] => {
     if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
 
@@ -48,7 +48,7 @@ const Pagination = ({ total, perPage, current, onChange }: Props) => {
 
   return (
     <nav className="pagination" aria-label="Product pages">
-      {/* Prev */}
+   
       <button
         className="pagination__arrow"
         onClick={() => onChange(current - 1)}
@@ -58,7 +58,7 @@ const Pagination = ({ total, perPage, current, onChange }: Props) => {
         <ChevronLeft />
       </button>
 
-      {/* Pages */}
+   
       {getPages().map((p, i) =>
         p === "…" ? (
           <span key={`ellipsis-${i}`} className="pagination__ellipsis">…</span>
@@ -75,7 +75,7 @@ const Pagination = ({ total, perPage, current, onChange }: Props) => {
         )
       )}
 
-      {/* Next */}
+    
       <button
         className="pagination__arrow"
         onClick={() => onChange(current + 1)}

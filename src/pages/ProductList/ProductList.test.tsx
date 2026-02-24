@@ -73,7 +73,7 @@ describe("ProductList (header-driven filters)", () => {
   it("filters by search from the header", async () => {
     renderPage();
 
-    // Wait for data to render
+  
     await screen.findByText("White Dress");
 
     const search = screen.getByLabelText("Search products by title");
@@ -104,7 +104,7 @@ describe("ProductList (header-driven filters)", () => {
     await userEvent.selectOptions(sort, "low");
 
     const prices = screen.getAllByText(/\$\d+(\.\d+)?/).map(n => n.textContent);
-    // First visible product should be the cheapest ($20)
+    
     expect(prices[0]).toBe("$20");
   });
 });

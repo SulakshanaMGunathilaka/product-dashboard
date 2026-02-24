@@ -10,7 +10,7 @@
   flex-direction: column;
   gap: 0;
 
-  // ── Image placeholder — matches card-image-wrap ────────
+  
   &__image {
     width: 100%;
     aspect-ratio: 4 / 5;
@@ -25,7 +25,7 @@
     animation: shimmer 1.6s ease-in-out infinite;
   }
 
-  // ── Text placeholder lines ────────────────────────────
+
   &__info {
     padding: 0.65rem 0 0;
     display: flex;

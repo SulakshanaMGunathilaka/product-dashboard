@@ -11,9 +11,9 @@ Modern product browsing dashboard built with React, TypeScript, and Vite.
 - Light / dark theme support
 
 ## Tech Stack
-- React 18 + TypeScript
+- React 22.16.0 + TypeScript
 - Vite
-- React Router v6
+- React Router v7
 - Context API
 - SCSS Modules
 
