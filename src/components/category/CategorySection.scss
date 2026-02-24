@@ -1,0 +1,278 @@
+@use "../../styles/variables" as *;
+
+.cat-section {
+  width: 100%;
+  padding: 0;
+  background: #fafaf9;
+  transition: background 0.3s ease;
+
+  // ← remove the full-bleed behavior, let app-main constrain it
+  &--dark {
+    background: #0f0f0f;
+
+    .cat-header__eyebrow { color: rgba(255,255,255,0.35); }
+    .cat-header__title   { color: #f0f0f0; }
+    .cat-header__sub     { color: rgba(255,255,255,0.4); }
+  }
+}
+
+// ── Section header ────────────────────────────────────────
+.cat-header {
+  text-align: center;
+  padding: 3rem 1rem 2.5rem;
+
+  &__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(0,0,0,0.35);
+    text-transform: uppercase;
+    margin: 0 0 0.75rem;
+  }
+
+  &__title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin: 0 0 0.6rem;
+    line-height: 1.15;
+  }
+
+  &__sub {
+    font-size: 0.88rem;
+    color: rgba(0,0,0,0.45);
+    margin: 0;
+    letter-spacing: 0.02em;
+  }
+}
+
+// ── Grid ──────────────────────────────────────────────────
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  // ← REMOVE: padding: 0 12px  ← this was breaking out of app-main
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+// ── Card ──────────────────────────────────────────────────
+.cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: none;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  padding: 0;
+  background: #1a1a1a;
+  cursor: pointer;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;        // ← was 2/3, now taller portrait
+  text-align: left;
+  border-radius: 12px;   // ← add this for rounded corners between gaps
+  border-right: none;    // ← remove the old border separator, gap handles it now
+
+  animation: catFadeUp 0.6s ease both;
+  animation-delay: calc(var(--index, 0) * 0.1s);
+
+  &:last-child { border-right: none; }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: -2px;
+    z-index: 2;
+  }
+
+  // ── Image ─────────────────────────────────────────────
+  &__image-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;   // ← was "center top", now shows full product
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.4s ease;
+    filter: brightness(0.8) saturate(0.85);
+  }
+
+  &:hover &__image {
+    transform: scale(1.06);
+    filter: brightness(0.6) saturate(0.8);
+  }
+
+  // ── Gradient overlay ──────────────────────────────────
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.88) 0%,
+      rgba(0,0,0,0.4)  40%,
+      rgba(0,0,0,0.08) 70%,
+      rgba(0,0,0,0.0)  100%
+    );
+    transition: background 0.4s ease;
+  }
+
+  &:hover &__overlay {
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.93) 0%,
+      rgba(0,0,0,0.55) 45%,
+      rgba(0,0,0,0.18) 75%,
+      rgba(0,0,0,0.0)  100%
+    );
+  }
+
+  // ── Index number ──────────────────────────────────────
+  &__number {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3);
+    transition: color 0.3s ease;
+    z-index: 2;
+  }
+
+  &:hover &__number { color: rgba(255,255,255,0.6); }
+
+  // ── Bottom content ────────────────────────────────────
+  &__content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 1.4rem 1.75rem;     // ← more generous bottom padding
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    transition: transform 0.35s ease;
+  }
+
+  &:hover &__content { transform: translateY(-5px); }
+
+  &__desc {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    margin: 0 0 0.15rem;
+    transition: color 0.3s ease;
+  }
+
+  &:hover &__desc { color: rgba(255,255,255,0.7); }
+
+  &__label {
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);   // ← bigger label
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    margin: 0;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  // ── Shop Now CTA ──────────────────────────────────────
+  &__cta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.28s ease 0.06s,
+                transform 0.28s ease 0.06s;
+
+    span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      padding-bottom: 1px;
+    }
+
+    svg {
+      color: #ffffff;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+  }
+
+  &:hover &__cta {
+    opacity: 1;
+    transform: translateX(0);
+    svg { transform: translateX(4px); }
+  }
+
+  // ── Skeleton ──────────────────────────────────────────
+  &--loading {
+    cursor: default;
+    pointer-events: none;
+    background: #e8e8e8;
+    border-right: 1px solid #ddd;
+  }
+
+  &__skeleton {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      #ebebeb 40%,
+      #d4d4d4 50%,
+      #ebebeb 60%
+    );
+    background-size: 300% 100%;
+    animation: shimmer 1.6s infinite ease-in-out;
+  }
+}
+
+// ── Animations ────────────────────────────────────────────
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes catFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Dark skeleton ─────────────────────────────────────────
+.cat-section--dark {
+  .cat-card--loading  { background: #1a1a1a; border-right-color: #222; }
+  .cat-card__skeleton {
+    background: linear-gradient(105deg, #1e1e1e 40%, #2a2a2a 50%, #1e1e1e 60%);
+    background-size: 300% 100%;
+  }
+}
+
+// ── Responsive ────────────────────────────────────────────
+@media (max-width: 480px) {
+  .cat-card {
+    aspect-ratio: 3 / 4;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+
+    &__content { padding: 1.25rem 1rem 1.25rem; }
+    &__label   { font-size: 1rem; }
+    &__desc    { font-size: 0.6rem; }
+    &__number  { top: 0.75rem; left: 0.75rem; }
+  }
+}

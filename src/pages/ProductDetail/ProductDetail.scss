@@ -1,0 +1,138 @@
+@use "../../styles/variables" as *;
+
+.detail {
+  width: 100%;
+  padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem;
+  box-sizing: border-box;
+
+  button {
+    margin-bottom: 1rem;
+    background: $primary;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: $radius;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: flex-start;
+    background: white;
+    padding: 1.5rem;
+    border-radius: $radius;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+
+    img {
+      width: 100%;
+      max-width: 520px;
+      object-fit: cover;
+    }
+
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-price {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $primary;
+    }
+
+    .detail-rating {
+      font-size: 0.85rem;
+      color: $text-light;
+    }
+
+    .detail-description {
+      font-size: 0.9rem;
+      color: $text-dark;
+    }
+
+    .detail-meta-table {
+      margin-top: 0.5rem;
+      border-radius: $radius;
+      border: 1px solid #e5e7eb;
+      overflow: hidden;
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+
+        &:nth-child(even) {
+          background: #f9fafb;
+        }
+
+        .label {
+          color: $text-light;
+        }
+
+        .value {
+          font-weight: 500;
+        }
+      }
+    }
+
+    .detail-quantity {
+      margin-top: 0.75rem;
+
+      .label {
+        display: block;
+        font-size: 0.85rem;
+        color: $text-light;
+        margin-bottom: 0.25rem;
+      }
+
+      .qty-controls {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        border: 1px solid #e5e7eb;
+        overflow: hidden;
+
+        button {
+          background: white;
+          padding: 0.35rem 0.85rem;
+          font-size: 1rem;
+        }
+
+        span {
+          min-width: 2.25rem;
+          text-align: center;
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .detail-add-to-cart {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: $radius;
+      background: $primary;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    p + p {
+      margin-top: 0.25rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .content {
+      grid-template-columns: 1fr;
+    }
+  }
+}
