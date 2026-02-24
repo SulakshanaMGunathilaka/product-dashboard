@@ -1,0 +1,111 @@
+@use "../../styles/variables" as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 2.5rem 0 0.5rem;
+
+  // ── Base shared styles ─────────────────────────────────
+  &__page,
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    min-width: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid #e8e4de;
+    border-radius: 2px;
+    background: #fff;
+    color: #6b6560;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    line-height: 1;
+
+    &:hover:not(:disabled) {
+      background: #f5f1ec;
+      border-color: #d6d0c9;
+      color: #1a1714;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #1a1714;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+    }
+  }
+
+  // ── Active page ────────────────────────────────────────
+  &__page.is-active {
+    background: #1a1714;
+    border-color: #1a1714;
+    color: #f8f7f4;
+    font-weight: 700;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  // ── Ellipsis ──────────────────────────────────────────
+  &__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 2rem;
+    font-size: 0.78rem;
+    color: #c0b9b0;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 480px) {
+    gap: 0.2rem;
+
+    &__page,
+    &__arrow {
+      height: 1.8rem;
+      min-width: 1.8rem;
+      font-size: 0.72rem;
+    }
+  }
+}
+
+// ── Dark mode ─────────────────────────────────────────────
+[data-theme="dark"],
+.dark {
+  .pagination {
+    &__page,
+    &__arrow {
+      background: #1e1c1a;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.55);
+
+      &:hover:not(:disabled) {
+        background: #2a2724;
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #f0eeeb;
+      }
+    }
+
+    &__page.is-active {
+      background: #f0eeeb;
+      border-color: #f0eeeb;
+      color: #1a1714;
+    }
+
+    &__ellipsis {
+      color: rgba(255, 255, 255, 0.25);
+    }
+  }
+}

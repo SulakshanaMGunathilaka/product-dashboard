@@ -27,6 +27,14 @@ const Cart = () => {
   return (
     <main className="cart">
       <div className="cart-inner">
+
+        {/* ── Back button — matches ProductDetail nav ── */}
+        <nav className="cart-nav">
+          <button type="button" onClick={() => navigate(-1)}>
+            Back
+          </button>
+        </nav>
+
         <div className="cart-header">
           <h1>Your Cart</h1>
           <span className="cart-count">{itemCount} {itemCount === 1 ? "item" : "items"}</span>
@@ -73,6 +81,7 @@ const Cart = () => {
             Continue Shopping
           </button>
         </aside>
+
       </div>
     </main>
   );

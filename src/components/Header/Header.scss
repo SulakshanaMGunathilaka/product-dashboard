@@ -176,7 +176,7 @@ $ease:        0.18s ease;
 
 // ── Header shell ──────────────────────────────────────────
 .header {
-  position: fixed;      // ← was sticky
+  position: sticky;      // ← was sticky
   top: 0;
   left: 0;
   right: 0;             // ← add this so it spans full width
@@ -185,6 +185,8 @@ $ease:        0.18s ease;
   color: $ink;
   border-bottom: 1px solid $border;
   transition: background $ease, color $ease;
+   width: 100%;
+  box-sizing: border-box;
 
   // ── All dark overrides scoped here ──
   &--dark {

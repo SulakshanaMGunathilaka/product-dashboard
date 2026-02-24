@@ -77,10 +77,12 @@
   margin-bottom: 0.25rem;
 }
 
+// ── Price: black in light, white in dark ──────────────────
 .cart-item-price {
   font-weight: 600;
-  color: $primary;
+  color: #1a1714;
   font-size: 0.95rem;
+  transition: color 0.2s ease;
 }
 
 .cart-item-remove {
@@ -185,4 +187,57 @@
 
 .cart-empty-btn:hover {
   opacity: 0.9;
+}
+
+// ── Back button — matches .detail-nav button exactly ──────
+.cart-nav {
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6b6560;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.2s;
+    font-family: inherit;
+
+    &::before {
+      content: "←";
+      font-size: 1rem;
+      transition: transform 0.2s;
+    }
+
+    &:hover {
+      color: #1a1714;
+
+      &::before {
+        transform: translateX(-3px);
+      }
+    }
+  }
+}
+
+// ── Dark mode: price + back button only ───────────────────
+[data-theme="dark"],
+.dark {
+  .cart-item-price {
+    color: #f0eeeb;
+  }
+
+  .cart-nav button {
+    color: rgba(255, 255, 255, 0.45);
+
+    &:hover {
+      color: #f0eeeb;
+    }
+  }
 }
